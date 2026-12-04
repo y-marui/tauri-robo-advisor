@@ -66,6 +66,8 @@ Frontend tests are `src/*.test.ts`, run by Node's built-in test runner (no extra
 
 Keep dependencies minimal. Before adding one, check whether the standard library or an existing dependency already covers the need, and open an issue for review.
 
+The `tauri` crate and the npm package `@tauri-apps/api` must stay on the same major/minor release: `tauri build` fails with a version mismatch otherwise. Dependabot opens one PR per side, so a minor bump of either cannot be merged alone. Update both in one change (`cargo update -p tauri -p tauri-build -p tauri-plugin-window-state`, then `npm install @tauri-apps/api@<version>`, and restore the `^2` range that npm rewrites in `package.json` and `package-lock.json`) and close the single-sided PRs. `tauri-plugin-window-state` has to move with `tauri` because each plugin release pins a `tauri-utils` minor.
+
 ## Releases
 
 Record user-facing changes in the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md).
