@@ -136,7 +136,7 @@ _最終更新: 2026-10-19_
 | `docs/specification-data.md` | ポートフォリオのモデル、口座 |
 | `docs/specification-storage.md` | 保存、エクスポート |
 | `docs/specification-data-versions.md` | スキーマのバージョン 22 以下の経緯 |
-| `docs/ui-design.md` | UI 設計（レイアウトと各パネル） |
-| `docs/ui-design-settings.md` | 設定タブのカード（bitFlyer、表の取り込み、ブラウザで取得、取得レシピ） |
+| `docs/ui-design.md` | UI 設計（原則、ダッシュボードのレイアウト、各タブのパネル） |
+| `docs/ui-design-settings.md` | 設定タブのカード（取引所、表の取り込み、ブラウザで取得、取得レシピ）、取引所カードの口座の記憶、取り込みの対応づけの画面 |
 | `docs/ui-design-settings-data.md` | 設定タブのカード（保存先、Records、Groups）、Settings Tab、Accounts |
 | `docs/design-constraints.md` | Design Constraints・Tauri Notes・CI コマンド・ライセンス・技術スタックの全文（`AI_CONTEXT.md` に要点） |

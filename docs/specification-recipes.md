@@ -1,5 +1,5 @@
 ---
-description: "仕様の一部。ログイン後に保有の表をまとめて取得する取得レシピ（Fetch Recipes）を定める"
+description: "仕様の一部。ログイン後に保有の表をまとめて取得する取得レシピ（Fetch Recipes。リンクのたどり方、表の選び方、すべて取得）と、表のタイトルから口座の種別を読む規則を定める"
 ---
 # Specification: Fetch Recipes
 

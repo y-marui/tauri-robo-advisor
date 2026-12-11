@@ -1,5 +1,5 @@
 ---
-description: "仕様の一部。データの保存（Storage、スキーマのバージョン）とエクスポート（Export）を定める"
+description: "仕様の一部。データの保存（スキーマのバージョン、保存先の選択、読み込みの検査）とエクスポート（Export）を定める"
 ---
 # Specification: Storage and Export
 

@@ -1,5 +1,5 @@
 ---
-description: "仕様の一部。ブラウザで取得する任意の取得方法（Browser Fetch）の動作を定める"
+description: "仕様の一部。ブラウザで取得する任意の取得方法（Browser Fetch）の動作を定める。ページの表・カードの読み取り、読み込みの待ち、リンクの指紋、覚えるブラウザ設定、コマンドを扱う"
 ---
 # Specification: Browser Fetch
 

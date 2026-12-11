@@ -1,5 +1,5 @@
 ---
-description: "仕様の一部。ポートフォリオのモデル（グループ・カテゴリ・商品・比率）と口座を定める"
+description: "仕様の一部。ポートフォリオのモデル（グループ・カテゴリ・商品・比率、Product Shares）と、口座の属性・口座の種別（Account types）を定める"
 ---
 # Specification: Data Model and Accounts
 

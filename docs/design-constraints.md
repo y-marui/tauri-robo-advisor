@@ -1,5 +1,5 @@
 ---
-description: "AI_CONTEXT.md の設計制約・Tauri の注意・CI とローカルのコマンド・ライセンス・収益化・技術スタックの全文。これらの規則の正本"
+description: "AI_CONTEXT.md の設計制約・Tauri の注意・CI とローカルのコマンド・ライセンス・収益化・技術スタックと主要ディレクトリ・体制の全文。これらの規則の正本"
 ---
 # Design Constraints
 
