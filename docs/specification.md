@@ -5,8 +5,12 @@ description: "機能仕様の索引。範囲、データの流れ、制約と、
 
 ## Status
 
-初期の雛形で、実装済みの機能はない。以下は目指す仕様であり、確定したものから追記する。
-実装予定の作業は、このファイルではなく GitHub Issues で管理する。
+主要な機能は実装済みで、このファイルと次の詳細ファイルは実装している仕様を定める。
+ポートフォリオの編集・保存・エクスポートは [specification-data.md](specification-data.md) と
+[specification-storage.md](specification-storage.md)、保有の取り込みは [specification-import.md](specification-import.md)
+（取得方法ごとの実装状況の表がある）、リバランスの提案は [specification-suggestions.md](specification-suggestions.md) と
+[specification-suggestions-accounts.md](specification-suggestions-accounts.md)、画面は [ui-design.md](ui-design.md) を参照する。
+実装予定・未了の作業は、このファイルではなく GitHub Issues で管理する。
 
 ## Scope
 
