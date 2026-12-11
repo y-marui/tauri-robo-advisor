@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。ポートフォリオのモデル（グループ・カテゴリ・商品・比率、Product Shares）と、口座の属性・口座の種別（Account types）を定める"
+---
 # Specification: Data Model and Accounts
 
 [specification.md](specification.md) の一部。ポートフォリオのモデルと口座を扱う。保存（Storage）とエクスポート（Export）は [specification-storage.md](specification-storage.md)、スキーマのバージョンは [specification-data-versions.md](specification-data-versions.md)。

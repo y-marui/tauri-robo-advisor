@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。リバランスの計算、提案の 4 つのモード、計算の詳細（水位配分、配り方、丸め、表示の丸め）を定める"
+---
 # Specification: Suggestions
 
 [specification.md](specification.md) の一部。リバランスの計算と提案モードを扱う。

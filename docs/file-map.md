@@ -1,3 +1,6 @@
+---
+description: "ファイル単位の役割と依存先の一覧（フロントエンド・バックエンド・ドメイン・docs）。作業のたびに追記して更新する"
+---
 # File Map
 
 _最終更新: 2026-10-19_
@@ -121,7 +124,10 @@ _最終更新: 2026-10-19_
 | ファイル | 役割 |
 |---|---|
 | `docs/specification.md` | 仕様の索引（状態・範囲・データフロー・制約）。詳細は次のファイル |
-| `docs/specification-import.md` | 取得方法、表の取り込み、証券会社の出力、bitFlyer・Coincheck・GMO コイン・Binance の残高 |
+| `docs/specification-import.md` | 取得方法の一覧と取り込みの方針（詳細は次の 3 ファイル） |
+| `docs/specification-import-table.md` | 表の取り込み、証券会社の出力 |
+| `docs/specification-import-bitflyer.md` | bitFlyer の残高、価格ページからの価格、画面での対応づけ・統合・分割 |
+| `docs/specification-import-exchanges.md` | Coincheck・GMO コイン・Binance の残高、更新先の口座の記憶 |
 | `docs/specification-browser.md` | ブラウザで取得（Browser Fetch） |
 | `docs/specification-recipes.md` | 取得レシピ（リンクのたどり方、メニューのクリック、表の選び方） |
 | `docs/specification-presets.md` | 組み込みのレシピ（プリセット）、ログインのページ、結果の反映 |
@@ -130,7 +136,7 @@ _最終更新: 2026-10-19_
 | `docs/specification-data.md` | ポートフォリオのモデル、口座 |
 | `docs/specification-storage.md` | 保存、エクスポート |
 | `docs/specification-data-versions.md` | スキーマのバージョン 22 以下の経緯 |
-| `docs/ui-design.md` | UI 設計（レイアウトと各パネル） |
-| `docs/ui-design-settings.md` | 設定タブのカード（bitFlyer、表の取り込み、ブラウザで取得、取得レシピ） |
+| `docs/ui-design.md` | UI 設計（原則、ダッシュボードのレイアウト、各タブのパネル） |
+| `docs/ui-design-settings.md` | 設定タブのカード（取引所、表の取り込み、ブラウザで取得、取得レシピ）、取引所カードの口座の記憶、取り込みの対応づけの画面 |
 | `docs/ui-design-settings-data.md` | 設定タブのカード（保存先、Records、Groups）、Settings Tab、Accounts |
 | `docs/design-constraints.md` | Design Constraints・Tauri Notes・CI コマンド・ライセンス・技術スタックの全文（`AI_CONTEXT.md` に要点） |

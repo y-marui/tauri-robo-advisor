@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。組み込みの取得レシピ（プリセット）、ログインのページ、取得結果の反映を定める"
+---
 # Specification: Presets and Applying Fetch Results
 
 [specification.md](specification.md) の一部。[specification-recipes.md](specification-recipes.md) の「Fetch Recipes」の続きで、組み込みのレシピ（プリセット）、ログインのページ、結果の反映を扱う。

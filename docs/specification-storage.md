@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。データの保存（スキーマのバージョン、保存先の選択、読み込みの検査）とエクスポート（Export）を定める"
+---
 # Specification: Storage and Export
 
 [specification.md](specification.md) の一部。[specification-data.md](specification-data.md) から切り出した、保存（Storage）とエクスポート（Export）を扱う。
