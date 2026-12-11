@@ -11,10 +11,10 @@ Tauri 2 デスクトップアプリ。ロジックはすべて Rust 側に置き
 ## Entry Points
 
 - `src-tauri/src/main.rs` — デスクトップのエントリポイント（`lib.rs` の `run` を呼ぶだけ）
-- `src-tauri/src/lib.rs` — Tauri のセットアップとコマンド登録（`propose_rebalance` は `rebalance` crate への薄い委譲）
+- `src-tauri/src/lib.rs` — Tauri のセットアップとコマンド登録（画面が使う提案は `suggest_rebalance`（`AppState` 経由で `suggest` crate）。`propose_rebalance` は `rebalance` crate への薄い委譲で、フロントエンドは呼ばない）
 - `crates/rebalance/src/lib.rs` — リバランス計算（`propose`）
 - `crates/bitflyer/src/lib.rs` — bitFlyer クライアント（`Client`、`Credentials`、`Transport`、価格ページの表を読む `PagePrices`）
-- `crates/coincheck/src/lib.rs` — Coincheck クライアント（`Client`、`Credentials`、`Transport`。公開のティッカーで評価）
+- `crates/coincheck/src/lib.rs` — Coincheck クライアント（`Client`、`Credentials`、`Transport`。公開の販売所のレート `/api/rate/<通貨>_jpy` で評価）
 - `crates/binance/src/lib.rs` — Binance クライアント（`Client`、`Credentials`、`Transport`、`PriceBasis`。JPY 市場、なければ USDT 市場 × USDTJPY の最終価格で評価。接続先は `api.binance.com` に固定）
 - `crates/gmocoin/src/lib.rs` — GMO コインクライアント（`Client`、`Credentials`、`Transport`、`PriceBasis`。残高の応答の円転レート（販売所の売値）で評価）
 - `crates/export/src/lib.rs` — `build(portfolio, info)`。各ファイルの内容をバイト列で返す
@@ -39,7 +39,7 @@ Tauri 2 デスクトップアプリ。ロジックはすべて Rust 側に置き
 | `crates/coincheck/` | Coincheck の読み取り専用 API クライアント。署名・残高取得・JPY 評価。Tauri に依存しない。`Transport`・`Holding` などは `crates/bitflyer` と同形の重複。共通 crate への抽出は見送り（Extraction Policy の Decision を参照） |
 | `crates/binance/` | Binance の読み取り専用 API クライアント。署名・残高取得・公開価格の取得・JPY 評価（価格の基準を保有ごとに持つ）。Tauri に依存しない。共通部分の抽出は見送り（下記 Extraction Policy の判断を参照） |
 | `crates/gmocoin/` | GMO コインの読み取り専用 API クライアント。署名・残高取得・JPY 評価（残高の応答の `conversionRate`、価格の基準を保有ごとに持つ）。Tauri に依存しない。共通部分の抽出は見送り（下記 Extraction Policy の判断を参照） |
-| `crates/browser/` | Chrome・Edge・Brave の検出、専用プロファイルでの起動、DevTools プロトコル（localhost の WebSocket）での読み取り。ログインは利用者が手で行い、このクレートは認証情報に触れない。Tauri に依存しない。読む表は、ほかの表を含まない表と、中の表がどれも深い入れ子を持たない外側の表の 2 つの組（`PageTables`）で返し、どちらを使うかは書き出しに合うかで決まる（葉の表を先に探す。ほかの入れ子の表は、ページの配置用なので読まない）。表のないページ向けに、見出しの下のカード（同じ形のブロックの繰り返し）も、固定の読み取り専用スクリプト（`js/read_cards.js`）で行の組にして返し、以降は表と同じ流れに載せる（#76。仕様は `docs/specification.md`） |
+| `crates/browser/` | Chrome・Edge・Brave の検出、専用プロファイルでの起動、DevTools プロトコル（localhost の WebSocket）での読み取り。ログインは利用者が手で行い、このクレートは認証情報に触れない。Tauri に依存しない。読む表は、ほかの表を含まない表と、中の表がどれも深い入れ子を持たない外側の表の 2 つの組（`PageTables`）で返し、どちらを使うかは書き出しに合うかで決まる（葉の表を先に探す。ほかの入れ子の表は、ページの配置用なので読まない）。表のないページ向けに、見出しの下のカード（同じ形のブロックの繰り返し）も、固定の読み取り専用スクリプト（`js/read_cards.js`）で行の組にして返し、以降は表と同じ流れに載せる（#76。仕様は `docs/specification-browser.md`） |
 | `crates/tabular/` | CSV・貼り付けテキストの読み取り（UTF-8 / Shift-JIS）と、名前・評価額の列の選択。証券会社ごとのコードは持たない。Tauri に依存しない |
 | `crates/export/` | フルレコードのエクスポート（CSV・JSON・README の内容を作る）。Tauri に依存しない |
 | `crates/suggest/` | 4 つの提案モードの計算（水位配分、丸め、口座の制約）。`portfolio` に依存し、Tauri には依存しない |
