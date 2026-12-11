@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。リバランスの計算、提案モード、計算の詳細を定める"
+---
 # Specification: Suggestions
 
 [specification.md](specification.md) の一部。リバランスの計算と提案モードを扱う。

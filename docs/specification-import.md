@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。取得方法、表の取り込み、証券会社の出力、bitFlyer・Coincheck・GMO コイン・Binance の残高の取り込みを定める"
+---
 # Specification: Import and Acquisition
 
 [specification.md](specification.md) の一部。取得方法、表の取り込み、証券会社の出力、bitFlyer・Coincheck・GMO コイン・Binance の残高を扱う。

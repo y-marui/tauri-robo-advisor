@@ -1,3 +1,6 @@
+---
+description: "UI 設計の一部。設定タブのうち、データの保存先、Records、Groups、Settings Tab、Accounts のカードを定める"
+---
 # UI Design: Settings, Data Folder and Records
 
 [ui-design.md](ui-design.md) の一部。[ui-design-settings.md](ui-design-settings.md) から切り出した、設定タブの保存先、Records、Groups、Settings Tab、Accounts のカードを扱う。

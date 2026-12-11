@@ -1,3 +1,6 @@
+---
+description: "AI_CONTEXT.md の設計制約・Tauri の注意・CI とローカルのコマンド・ライセンス・収益化・技術スタックの全文。これらの規則の正本"
+---
 # Design Constraints
 
 [AI_CONTEXT.md](../AI_CONTEXT.md) の「Project-Specific Rules」のうち、「Design Constraints」「Tauri Notes」「CI / Local Development Commands」「Licensing」「Monetization」の全文。AI_CONTEXT.md には要点だけを置き、詳細な規則はここを正本とする。これらの規則は、すべて守る。

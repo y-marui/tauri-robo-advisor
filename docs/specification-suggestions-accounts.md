@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。リバランス提案のうち、「すべて」のタブ、口座の戦略、口座タブの提案を定める"
+---
 # Specification: Suggestions (Accounts)
 
 [specification-suggestions.md](specification-suggestions.md) の続き。「すべて」のタブ、口座の戦略、口座のタブの提案を扱う。計算の共通部分は Calculation Details にある。

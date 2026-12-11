@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。ログイン後に保有の表をまとめて取得する取得レシピ（Fetch Recipes）を定める"
+---
 # Specification: Fetch Recipes
 
 [specification.md](specification.md) の一部。取得レシピ（ログイン後の取得の自動化）を扱う。組み込みのレシピと反映は [specification-presets.md](specification-presets.md)。

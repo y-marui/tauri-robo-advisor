@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。保存データのスキーマのバージョン 22 以下の変更の経緯"
+---
 # Schema Version History (22 and older)
 
 [specification-storage.md](specification-storage.md) の Storage（スキーマのバージョン） から切り出した、スキーマのバージョン 22 以下の経緯。

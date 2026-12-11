@@ -1,3 +1,6 @@
+---
+description: "仕様の一部。ブラウザで取得する任意の取得方法（Browser Fetch）の動作を定める"
+---
 # Specification: Browser Fetch
 
 [specification.md](specification.md) の一部。ブラウザで取得する任意の方法を扱う。

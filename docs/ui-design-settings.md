@@ -1,3 +1,6 @@
+---
+description: "UI 設計の一部。設定タブのうち、取引所・表の取り込み・ブラウザで取得・取得レシピのカードを定める"
+---
 # UI Design: Settings, Import and Fetch
 
 [ui-design.md](ui-design.md) の一部。設定タブのカード（bitFlyer、Coincheck、GMO コイン、Binance、表の取り込み、ブラウザで取得、取得レシピ）を扱う。保存先、Records、Groups、Settings Tab、Accounts は [ui-design-settings-data.md](ui-design-settings-data.md)。

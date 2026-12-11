@@ -1,3 +1,6 @@
+---
+description: "機能仕様の索引。範囲、データの流れ、制約と、詳細を分けた specification-*.md への案内"
+---
 # Specification
 
 ## Status

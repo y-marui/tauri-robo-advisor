@@ -1,3 +1,6 @@
+---
+description: "アーキテクチャ。エントリポイント、ディレクトリ構成、レイヤー方針、crate の切り出し方針、主要な依存を記す"
+---
 # Architecture
 
 ## Overview
