@@ -2,14 +2,6 @@
 # The format is defined in the dotfiles specification (doc-lint).
 scope = "default"
 
-# The entry files for other tools and the repository docs are plain Markdown, not notes with
-# frontmatter, so the frontmatter check is skipped for them.
-exempt_frontmatter = [
-  "*.md",
-  "docs/**",
-]
-
-# The changelog is long by nature and is not read as context; its size is not checked.
-exempt_size = [
-  "CHANGELOG.md",
-]
+# The repository docs (docs/**) and AI_CONTEXT.md carry frontmatter (description).
+# The entry files for other tools (AGENTS.md, CLAUDE.md), README*, LICENSE* and CHANGELOG.md
+# are exempt by name, so nothing is excluded or given a size grace here.
