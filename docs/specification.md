@@ -46,7 +46,10 @@ description: "機能仕様の索引。範囲、データの流れ、制約と、
 
 | ファイル | 内容 |
 |---|---|
-| [specification-import.md](specification-import.md) | 取得方法、表の取り込み（Table Import）、証券会社の出力（Brokerage Exports）、bitFlyer・Coincheck・GMO コイン・Binance の残高 |
+| [specification-import.md](specification-import.md) | 取得方法の一覧と取り込みの方針（詳細は次の 3 ファイル） |
+| [specification-import-table.md](specification-import-table.md) | 表の取り込み（Table Import）、証券会社の出力（Brokerage Exports） |
+| [specification-import-bitflyer.md](specification-import-bitflyer.md) | bitFlyer の残高、価格ページからの価格、画面での対応づけ・統合・分割 |
+| [specification-import-exchanges.md](specification-import-exchanges.md) | Coincheck・GMO コイン・Binance の残高、更新先の口座の記憶 |
 | [specification-browser.md](specification-browser.md) | ブラウザで取得（Browser Fetch） |
 | [specification-recipes.md](specification-recipes.md) | 取得レシピ（Fetch Recipes） |
 | [specification-presets.md](specification-presets.md) | 組み込みのレシピ（プリセット）、ログインのページ、結果の反映 |

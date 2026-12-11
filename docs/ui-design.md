@@ -1,5 +1,5 @@
 ---
-description: "UI 設計。原則、ダッシュボードのレイアウト、各パネル（全体の残高・保有・口座タブ）と、設定タブの詳細ファイルへの案内"
+description: "UI 設計の本体。原則、ダッシュボードのレイアウト（タブ）、全体のバランス・保有・口座タブの各パネルを定め、設定タブのカードは詳細ファイルへ案内する"
 ---
 # UI Design
 
@@ -85,15 +85,4 @@ description: "UI 設計。原則、ダッシュボードのレイアウト、各
 
 ## Detail Files
 
-設定タブのカードは [ui-design-settings.md](ui-design-settings.md)（bitFlyer、Coincheck、GMO コイン、Binance、表の取り込み、ブラウザで取得、取得レシピ）と [ui-design-settings-data.md](ui-design-settings-data.md)（保存先、Records、Groups、Settings Tab、Accounts）に分けてある。
-
-## Remembered Account on Exchange Cards
-
-bitFlyer、Coincheck、GMO コイン、Binance のカードで「更新先の口座」に最後に選んだ口座を、取引所ごとに覚えて次回の初期値にする（再起動後も。詳細は [specification-import.md](specification-import.md) の Remembered Account for Exchange Cards）。覚えた口座が消えていれば、暗号資産の口座を先頭にした従来の並びの 1 番目になる。
-
-## Import Link Step (#131)
-
-bitFlyer、Coincheck、ブラウザの取得、表の取り込みは、同じ部品（`src/views/import-plan.ts`）で、別名のない名前を商品に対応づける。
-
-- 同じ名前（前後の空白と大文字小文字を無視）の商品があれば、その行の「対応づける」の選択で最初から選んでおく。似た名前の商品（規則は [specification-import.md](specification-import.md)）がある行は、左に線を付けて強調し、名前の隣に情報アイコン（取得レシピのカードと同じ見た目で、ホバーとキーボードのフォーカスで文を出す）を置き、似た商品の名前を示す。どちらも、選択肢の先頭にその商品を置く。クリックするまで対応づけない。
-- 対応づけや「商品を作って対応づける」が拒否されたら、理由をその行の下にエラー色で出す（画面上部の状態表示にも出る）。同名の商品がすでにあるときは、読める文にして、その商品を選んでおく。
+設定タブのカードは [ui-design-settings.md](ui-design-settings.md)（bitFlyer、Coincheck、GMO コイン、Binance、表の取り込み、ブラウザで取得、取得レシピ）と [ui-design-settings-data.md](ui-design-settings-data.md)（保存先、Records、Groups、Settings Tab、Accounts）に分けてある。取引所カードの更新先の口座の記憶（Remembered Account on Exchange Cards）と、取り込みの対応づけの画面（Import Link Step）は [ui-design-settings.md](ui-design-settings.md) にある。

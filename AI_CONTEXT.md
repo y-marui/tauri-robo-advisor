@@ -3,8 +3,7 @@ description: "AI ツールが開始時に読む、このリポジトリのコン
 ---
 # AI_CONTEXT.md
 
-> このファイルは Claude Code・GitHub Copilot など AI ツールが唯一参照するコンテキストファイルです。
-> セッション開始時に必ず読み込んでください。
+> Claude Code・GitHub Copilot など AI ツールが参照する唯一のコンテキストファイル。セッション開始時に必ず読み込む。
 
 ---
 
@@ -53,10 +52,10 @@ AI はタスク開始時に以下の順で参照する:
 | 設計哲学 | 小さなツール・ローカルファースト・最小依存・オフライン優先 | `docs/dev-charter/topics/SOFTWARE_DESIGN_PRINCIPLES.md` |
 | 変更設計 | 変更は必要最小限・YAGNI・既存パターン踏襲 | `docs/dev-charter/PRINCIPLES.md` |
 | Git ワークフロー | Conventional Commits・`main` への直接 push 禁止・短命ブランチから PR | `docs/dev-charter/PROJECT_LIFECYCLE.md` |
-| CI | `gate` job が必須チェック（`CI` / `Dev Charter`）・Draft PR は実処理の job をスキップし `gate` を意図的に失敗させる | `docs/dev-charter/topics/CI_POLICY.md` |
+| CI | `gate` job が必須チェック（`CI` / `Dev Charter`）。Draft PR は `gate` を意図的に失敗させる | `docs/dev-charter/topics/CI_POLICY.md` |
 | セキュリティ | シークレット非コミット・pre-commit 二層構成 | `docs/dev-charter/SECURITY_POLICY.md` |
 | 言語 | OSS のため公開面は英語、`README-jp.md` が日本語正本 | `docs/dev-charter/LANGUAGE_POLICY.md` |
-| ライセンス | AGPL v3。将来の商用ライセンス提供のため準 CLA で運用する。著作権者名はフルネーム | `docs/dev-charter/LEGAL_POLICY.md`、`docs/dev-charter/topics/GITHUB_CONTRIBUTING.md` |
+| ライセンス | AGPL v3・準 CLA で運用。著作権者名はフルネーム | `docs/dev-charter/LEGAL_POLICY.md`、`docs/dev-charter/topics/GITHUB_CONTRIBUTING.md` |
 | UI | ライト/ダーク/システム対応・Unicode 絵文字禁止・Material Symbols 等を使用 | `docs/dev-charter/UI_GUIDELINES.md` |
 | ローカライズ | 開発言語は英語、フォールバックも英語 | `docs/dev-charter/LOCALIZATION_POLICY.md` |
 | TODO 管理 | TODO・ロードマップはリポジトリに書かず GitHub Issues で管理 | `docs/dev-charter/topics/GITHUB_PROJECT_MANAGEMENT.md` |
@@ -78,14 +77,14 @@ AI はタスク開始時に以下の順で参照する:
 
 要点のみ。例外・条件を含む全文が正本: [docs/design-constraints.md](docs/design-constraints.md)（関連する変更の前に読む）。
 
-- **外部ランタイム依存を持たない。** ブラウザ操作（任意の「ブラウザで取得」）は `crates/browser` に閉じ込め、行うのは表・カードの読み取りと同じサイトの通常リンクをたどることだけ。確認済みサイト（`portfolio::VETTED_SITES`）の別ホスト・メニューのクリックは、全文の条件を満たす例外のみ。入力・送信・ボタンやフォームの操作、注文・売買・入出金・ログアウトなどに見えるリンクのクリック（レシピに書かれていても）はしない。認証情報には触れない。
+- **外部ランタイム依存を持たない。** 任意の「ブラウザで取得」は `crates/browser` に閉じ込め、行うのは表・カードの読み取りと同じサイトの通常リンクをたどることだけ（確認済みサイト `portfolio::VETTED_SITES` の例外は全文の条件による）。入力・送信・フォームの操作、注文・売買・入出金・ログアウトなどに見えるリンクのクリック（レシピに書かれていても）はしない。認証情報には触れない。
 - **証券会社へのログインはアプリ内で行わない。** 利用者がシステムのブラウザで自分でログインする。証券会社ごとのコードは持たず、レシピ（データ）で読む。ブラウザ拡張は採らない。
 - **ログイン情報（ID・パスワード・2FA コード）を保存しない。** bitFlyer・Coincheck・GMO コイン・Binance の API キー・シークレットは OS のキーチェーンに保存し、ファイル・ログ・設定に平文で書かない。
 - **データはローカルのみ。** 外部へ送信しない。テレメトリを入れない。
-- **ロジックは Rust に寄せる。** TypeScript は表示と入力に限定する。まとまったロジックの切り出しは `docs/architecture.md` の Extraction Policy に従い、条件を満たす前に分けない。
+- **ロジックは Rust に寄せる。** TypeScript は表示と入力に限定する。crate の切り出しは `docs/architecture.md` の Extraction Policy に従う。
 - **金額計算は浮動小数点を使わない。** Rust 側で decimal 型を使う。
-- **画面の自動読み取りは個人利用に限る。** 専用パーサーは作らず、列の対応づけは利用者が指定する。プリセットはデータとして出荷してよく、レシピは id への参照として保存する。名称は利用者が確認した別名で対応づけ、自動推測しない。
-- **エクスポートには保有資産が含まれる。** 書き出し先はアプリが決めた新しいフォルダだけ。所有者のみの権限で作り、既存のものを上書きしない。
+- **画面の自動読み取りは個人利用に限る。** 専用パーサーは作らず、列の対応づけは利用者が指定する。プリセットはデータとして出荷してよく、レシピは id への参照として保存する。名称の対応づけは利用者が確認した別名だけで行う。
+- **エクスポートには保有資産が含まれる。** 書き出し先はアプリが決めた新しいフォルダだけ（所有者のみの権限、上書きしない）。
 - **本アプリは投資助言ではない。** 売買は利用者が自分で行う。
 - **旧コードを持ち込まない。** ポートフォリオの実データ（配分比率など）をリポジトリに含めない。
 
@@ -99,7 +98,7 @@ AI はタスク開始時に以下の順で参照する:
 
 ### Pre-commit Hooks
 
-`.pre-commit-config.yaml` で憲章のセキュリティ・品質チェックが走る。`main` への直接コミットは `check-not-on-default-branch` がブロックするため、`scripts/new-branch.sh` で作業ブランチを切る。
+`.pre-commit-config.yaml` で憲章のチェックが走る。`main` への直接コミットは `check-not-on-default-branch` が止めるため、`scripts/new-branch.sh` でブランチを切る。
 
 ### docs/ Role
 
@@ -110,10 +109,7 @@ AI はタスク開始時に以下の順で参照する:
 
 ### Licensing and Monetization
 
-- コードは AGPL v3（`AGPL-3.0-only`）。外部コントリビューションは `CONTRIBUTING.md` の Contribution Terms（準 CLA）に同意した PR のみ受け入れる。同意のチェックがない PR はマージしない。
-- 追加する依存は AGPL v3 と両立するライセンスか確認する。GPL 系などのコピーレフト依存は入れない。他者のコードは、ライセンスと再ライセンス可否を確認してから入れる。
-- 独自の課金システムは作らない（GitHub Sponsors と Buy Me a Coffee のみ）。
-
+コードは AGPL v3（`AGPL-3.0-only`）。外部コントリビューションは準 CLA に同意した PR のみ受け入れ、追加する依存は AGPL v3 と両立するか確認する。独自の課金システムは作らない。全文は [docs/design-constraints.md](docs/design-constraints.md) の Licensing・Monetization。
 
 ## AI Tool Assignments
 
@@ -142,5 +138,4 @@ AI はタスク開始時に以下の順で参照する:
 - **設計変更禁止**: ディレクトリ構造変更・モジュール移動（依頼がある場合を除く）
 - **大規模リファクタ禁止**: 意図しない挙動変化を防ぐため（明示的に依頼された場合を除く）
 - **依存追加禁止**: ライセンス・セキュリティリスクを人間がレビューするため。必要な場合は Issue を作成する
-- **WIP コミット禁止**: 動作しないコードはコミットしない
-- `docs/dev-charter/` 配下を AI が直接編集しない
+- **WIP コミット禁止**: 動かないコードはコミットしない
